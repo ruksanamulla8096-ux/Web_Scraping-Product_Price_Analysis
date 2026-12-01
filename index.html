@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Price Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Smart Price Analyzer</h1>
+
+        <p>Compare prices and ratings across shopping websites</p>
+
+    </header>
+
+
+    <div class="container">
+
+        <h2>Search Your Product</h2>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="product"
+                placeholder="Enter product name..."
+                value="{{ product }}"
+                required
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+
+        {% if message %}
+
+            <p class="message">{{ message }}</p>
+
+        {% endif %}
+
+
+        {% if data %}
+
+            <h2>Product Comparison</h2>
+
+            <table>
+
+                <tr>
+                    <th>Website</th>
+                    <th>Price</th>
+                    <th>Rating</th>
+                </tr>
+
+                {% for item in data %}
+
+                <tr>
+
+                    <td>{{ item.website }}</td>
+
+                    <td>
+                        ₹{{ "{:,.2f}".format(item.price) }}
+                    </td>
+
+                    <td>{{ item.rating }} / 5</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+
+            <h2>Price Analysis</h2>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Lowest Price</h3>
+
+                    <p>
+                        ₹{{ "{:,.2f}".format(lowest) }}
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Average Price</h3>
+
+                    <p>
+                        ₹{{ "{:,.2f}".format(average) }}
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Highest Rating</h3>
+
+                    <p>{{ highest_rating }} / 5</p>
+
+                </div>
+
+            </div>
+
+
+            <h2>Price Comparison Graph</h2>
+
+            <img
+                src="{{ url_for('static', filename='charts/price_chart.png') }}"
+                alt="Price comparison graph"
+            >
+
+
+            <h2>Rating Comparison Graph</h2>
+
+            <img
+                src="{{ url_for('static', filename='charts/rating_chart.png') }}"
+                alt="Rating comparison graph"
+            >
+
+        {% endif %}
+
+    </div>
+
+
+    <footer>
+
+        <p>Smart Price Analyzer | DAE Project</p>
+
+    </footer>
+
+</body>
+
+</html>
